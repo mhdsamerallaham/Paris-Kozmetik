@@ -1,0 +1,119 @@
+{
+  "meta": {
+    "title": "Paris Kozmetik | Parfüm, Cilt Bakımı, Makyaj ve Hediyelik – İstanbul",
+    "description": "Fatih İstanbul'daki Paris Kozmetik mağazamızdan parfüm, misk & mahmariye, cilt bakımı, makyaj, renkli lens, kuaför malzemeleri ve hediyelikler. 3 iş gününde teslimat."
+  },
+  "announcement": {
+    "freeShipping": "3.500 TL ve üzeri normal kargo ücretsiz",
+    "delivery": "Aynı gün teslimat (konuma göre) • Normal kargo 3 iş günü (175 TL'den başlar)",
+    "switchLang": "العربية"
+  },
+  "nav": {
+    "categories": "Kategoriler",
+    "bestSellers": "Çok Satanlar",
+    "about": "Hakkımızda",
+    "journal": "Bakım Rehberi",
+    "contact": "İletişim",
+    "searchPlaceholder": "Parfüm, misk, cilt bakımı ara...",
+    "searchLabel": "Ara",
+    "cartLabel": "Sepet",
+    "menuLabel": "Menü",
+    "closeMenu": "Menüyü kapat"
+  },
+  "hero": {
+    "eyebrow": "Paris Kozmetik • Fatih, İstanbul",
+    "titleLine1": "Özenli Bakım.",
+    "titleLine2": "Zarif Hediyeler.",
+    "description": "Seçkin parfümler, orijinal misk ve mahmariye serileri, cilt bakımı, kuaför malzemeleri ve özenle hazırlanan hediyelikler — 3 iş gününde kapınızda.",
+    "cta": "Koleksiyonu Keşfet",
+    "whatsappCta": "WhatsApp'tan Paris'e yaz",
+    "pillars": {
+      "shipping": "3.500 TL Üzeri Ücretsiz Kargo",
+      "delivery": "Aynı Gün & 3 İş Günü Teslimat",
+      "whatsapp": "WhatsApp ile Hızlı Sipariş"
+    }
+  },
+  "categories": {
+    "sectionTitle": "Kategorilere Göre Keşfet",
+    "viewAll": "Tüm Kategoriler",
+    "items": {
+      "perfumes": "Parfümler",
+      "musk": "Misk & Mahmariye",
+      "skincare": "Cilt Bakımı",
+      "cosmetics": "Makyaj",
+      "lenses": "Renkli Lens",
+      "electronics": "Saç Cihazları",
+      "bouquets": "Çiçek Buketleri",
+      "gifts": "Hediyelik",
+      "bakhur": "Tütsü & Buhur",
+      "watches": "Saatler",
+      "salon-pro": "Profesyonel Kuaför",
+      "salon-training": "Kuaför Eğitim",
+      "hair-color": "Saç Boyası",
+      "decor": "Dekoratif",
+      "party-decor": "Parti & Süs"
+    }
+  },
+  "bestSellers": {
+    "title": "Çok Satanlar",
+    "viewAll": "Tümünü Gör",
+    "addToCart": "Sepete Ekle",
+    "askPrice": "Fiyat için sor",
+    "outOfStock": "Tükendi",
+    "askAvailability": "Ne zaman gelecek?"
+  },
+  "editorial": {
+    "ritualEyebrow": "Bakım Ritüeli",
+    "ritualTitle": "Günlük bakımınız zarif bir ritüele dönüşsün.",
+    "ritualBody": "Beyaz misk ve seçkin parfümlerden günlük cilt bakımına, özel gün buketlerinden hediyeliklere kadar her detayı bir arada sunuyoruz.",
+    "ritualCta": "Parfüm ve Miskleri Keşfet",
+    "promiseEyebrow": "Paris Kozmetik Sözü",
+    "promiseTitle": "Şeffaf Koşullar, Hızlı İletişim",
+    "promises": {
+      "shippingTitle": "Esnek Kargo Seçenekleri",
+      "shippingDesc": "Normal kargo 3 iş gününde 175 TL'den başlar (3.500 TL üzeri ücretsiz). Aynı gün teslimat ücreti konuma göre belirlenir.",
+      "deliveryTitle": "Aynı Gün & Standart Teslimat",
+      "deliveryDesc": "Siparişinizi özenle hazırlıyor, WhatsApp üzerinden adım adım bilgilendiriyoruz.",
+      "boutiqueTitle": "Fatih, İstanbul Mağazamız",
+      "boutiqueDesc": "Online sipariş verebilir veya Akşemsettin Caddesi'ndeki mağazamızı ziyaret edebilirsiniz."
+    }
+  },
+  "visit": {
+    "eyebrow": "Mağaza Ziyareti & Sosyal",
+    "title": "Fatih'teki mağazamızda ve bir mesaj uzağınızdayız.",
+    "description": "Yeni gelen ürünleri ve hediye hazırlıklarını görmek için TikTok'ta bizi takip edin ya da mağazamıza uğrayın.",
+    "addressLabel": "Mağaza Adresi",
+    "whatsappCta": "WhatsApp'tan Paris'e yaz",
+    "tiktokCta": "TikTok'ta Takip Et",
+    "mapTitle": "Paris Kozmetik Google Haritalar konumu"
+  },
+  "footer": {
+    "tagline": "Fatih İstanbul'da parfüm, misk, cilt bakımı, makyaj, kuaför malzemeleri ve hediyelik butiğiniz.",
+    "shopHeading": "Kategoriler",
+    "companyHeading": "Kurumsal",
+    "helpHeading": "Yardım",
+    "contactHeading": "İletişim",
+    "links": {
+      "allProducts": "Tüm Ürünler",
+      "perfumes": "Parfümler",
+      "musk": "Misk & Mahmariye",
+      "skincare": "Cilt Bakımı",
+      "gifts": "Hediyelik & Buketler",
+      "about": "Hakkımızda",
+      "journal": "Bakım Rehberi",
+      "contact": "İletişim",
+      "faq": "Sıkça Sorulan Sorular",
+      "shipping": "Kargo ve Teslimat",
+      "noReturns": "İade Koşulları (İade Yoktur)"
+    },
+    "badges": {
+      "shippingTitle": "Ücretsiz Kargo",
+      "shippingSub": "3.500 TL ve üzeri normal kargoda",
+      "deliveryTitle": "2 Teslimat Seçeneği",
+      "deliverySub": "Aynı gün (konuma göre) • 3 iş günü (175 TL'den)",
+      "policyTitle": "Bilgilendirme",
+      "policySub": "Ürünlerimizde iade yoktur"
+    },
+    "copyright": "© {year} Paris Kozmetik. Tüm hakları saklıdır."
+  }
+}

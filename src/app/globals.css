@@ -1,26 +1,98 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-vellum: #FAF6F0;
+  --bg-sand: #F3ECE2;
+  --bg-announcement: #ECE4D9;
+  --bg-card: #FFFFFF;
+  --bg-card-soft: #F6F0E8;
+  --ink-primary: #1A1A1A;
+  --ink-secondary: #5C544D;
+  --ink-muted: #847B72;
+  --border-hairline: #E5DDD2;
+  --accent-gold: #C9A66B;
+  --accent-magenta: #E62B82;
+  --accent-blush: #FBEAF1;
+  --accent-burgundy: #4D0A23;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg-vellum);
+  --color-foreground: var(--ink-primary);
+  --color-vellum: var(--bg-vellum);
+  --color-sand: var(--bg-sand);
+  --color-announcement: var(--bg-announcement);
+  --color-card-soft: var(--bg-card-soft);
+  --color-ink: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-hairline: var(--border-hairline);
+  --color-gold: var(--accent-gold);
+  --color-magenta: var(--accent-magenta);
+  --color-blush: var(--accent-blush);
+  --color-burgundy: var(--accent-burgundy);
+  --font-serif-latin: var(--font-cormorant);
+  --font-sans-latin: var(--font-montserrat);
+  --font-serif-ar: var(--font-el-messiri);
+  --font-sans-ar: var(--font-ibm-arabic);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background-color: var(--bg-vellum);
+  color: var(--ink-primary);
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-vellum);
+  color: var(--ink-primary);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Locale-aware typography */
+html[lang="tr"] body {
+  font-family: var(--font-montserrat), system-ui, -apple-system, sans-serif;
+}
+
+html[lang="tr"] .font-display {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+html[lang="ar"] body {
+  font-family: var(--font-ibm-arabic), system-ui, sans-serif;
+  letter-spacing: 0 !important;
+}
+
+html[lang="ar"] .font-display {
+  font-family: var(--font-el-messiri), var(--font-ibm-arabic), sans-serif;
+  letter-spacing: 0 !important;
+}
+
+/* Prevent letter-spacing from ever breaking Arabic ligatures */
+html[lang="ar"] *,
+html[lang="ar"] *::before,
+html[lang="ar"] *::after {
+  letter-spacing: 0 !important;
+}
+
+/* Focus rings for keyboard accessibility (WCAG AA) */
+:focus-visible {
+  outline: 2px solid var(--ink-primary);
+  outline-offset: 2px;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

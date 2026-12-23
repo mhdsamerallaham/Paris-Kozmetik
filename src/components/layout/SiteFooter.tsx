@@ -188,8 +188,19 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-12 border-t border-[var(--border-hairline)] pt-6 text-center text-[11px] text-[var(--ink-muted)] sm:text-start">
+        <div className="mt-12 flex flex-col items-center justify-between gap-2 border-t border-[var(--border-hairline)] pt-6 text-center text-[11px] text-[var(--ink-muted)] sm:flex-row sm:text-start">
           <p>{t("copyright", { year })}</p>
+          <p dir="ltr">
+            Made by{" "}
+            <a
+              href="https://www.samer.life/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[var(--ink-primary)] underline decoration-[var(--accent-gold)] underline-offset-4 transition-colors hover:text-[#4D0A23]"
+            >
+              Samer
+            </a>
+          </p>
         </div>
       </div>
     </footer>

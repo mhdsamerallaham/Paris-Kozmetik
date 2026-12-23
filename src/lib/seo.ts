@@ -9,7 +9,13 @@ export function getSiteUrl(): string {
     process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
     STORE_CONFIG.siteUrl ||
     `https://${CANONICAL_HOST}`;
-  return raw.replace(/\/+$/, "");
+  const withProtocol = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+  try {
+    const parsed = new URL(withProtocol);
+    return parsed.origin;
+  } catch {
+    return `https://${CANONICAL_HOST}`;
+  }
 }
 
 /**

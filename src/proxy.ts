@@ -32,65 +32,40 @@ export async function proxy(request: NextRequest) {
   // 3. Admin routes are not locale-prefixed; refresh Supabase auth session directly.
   if (pathname.startsWith("/admin")) {
     let supabaseResponse = NextResponse.next({ request });
+    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 
-    const supabase = createServerClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
-      {
-        cookies: {
-          getAll() {
-            return request.cookies.getAll();
+    if (supabaseUrl && supabaseKey) {
+      try {
+        const supabase = createServerClient(supabaseUrl, supabaseKey, {
+          cookies: {
+            getAll() {
+              return request.cookies.getAll();
+            },
+            setAll(cookiesToSet) {
+              cookiesToSet.forEach(({ name, value }) =>
+                request.cookies.set(name, value)
+              );
+              supabaseResponse = NextResponse.next({ request });
+              cookiesToSet.forEach(({ name, value, options }) =>
+                supabaseResponse.cookies.set(name, value, options)
+              );
+            },
           },
-          setAll(cookiesToSet) {
-            cookiesToSet.forEach(({ name, value }) =>
-              request.cookies.set(name, value)
-            );
-            supabaseResponse = NextResponse.next({ request });
-            cookiesToSet.forEach(({ name, value, options }) =>
-              supabaseResponse.cookies.set(name, value, options)
-            );
-          },
-        },
+        });
+        await supabase.auth.getUser();
+      } catch {
+        // Avoid crashing middleware if auth refresh transiently fails
       }
-    );
+    }
 
-    await supabase.auth.getUser();
     supabaseResponse.headers.set("X-Robots-Tag", "noindex, nofollow");
     return supabaseResponse;
   }
 
-  // 4. Storefront routes: run next-intl first, then chain Supabase session refresh.
+  // 4. Public storefront routes: run next-intl middleware directly (no auth needed).
   const intlResponse = intlMiddleware(request);
-
-  if (intlResponse.headers.get("location")) {
-    return applyPreviewRobotsHeader(intlResponse);
-  }
-
-  let supabaseResponse = intlResponse;
-
-  const supabase = createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
-    {
-      cookies: {
-        getAll() {
-          return request.cookies.getAll();
-        },
-        setAll(cookiesToSet) {
-          cookiesToSet.forEach(({ name, value }) =>
-            request.cookies.set(name, value)
-          );
-          supabaseResponse = intlMiddleware(request);
-          cookiesToSet.forEach(({ name, value, options }) =>
-            supabaseResponse.cookies.set(name, value, options)
-          );
-        },
-      },
-    }
-  );
-
-  await supabase.auth.getUser();
-  return applyPreviewRobotsHeader(supabaseResponse);
+  return applyPreviewRobotsHeader(intlResponse);
 }
 
 export const config = {

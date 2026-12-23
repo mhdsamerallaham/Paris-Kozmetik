@@ -1,11 +1,13 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
+import { CATALOG_CACHE_TAG } from "@/lib/catalog";
 import { z } from "zod";
 import { createClient } from "@/utils/supabase/server";
 import { requireAdmin } from "@/lib/admin-auth";
 
 function revalidateStorefront() {
+  revalidateTag(CATALOG_CACHE_TAG, "max");
   revalidatePath("/", "layout");
   revalidatePath("/ar", "layout");
   revalidatePath("/admin", "layout");

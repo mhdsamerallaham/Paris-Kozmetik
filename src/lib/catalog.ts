@@ -1,4 +1,7 @@
-import { createClient } from "@/utils/supabase/server";
+import { unstable_cache } from "next/cache";
+import { createPublicClient } from "@/utils/supabase/public";
+
+export const CATALOG_CACHE_TAG = "catalog";
 
 export interface CategoryRecord {
   id: string;
@@ -109,44 +112,72 @@ function mapProductRow(row: Record<string, unknown>): ProductRecord {
   };
 }
 
+const fetchAllPublishedProductsCached = unstable_cache(
+  async (): Promise<ProductRecord[]> => {
+    const supabase = createPublicClient();
+    const { data, error } = await supabase
+      .from("products")
+      .select(
+        `id, category_id, slug, name_ar, name_tr, short_description_ar, short_description_tr,
+         description_ar, description_tr, usage_ar, usage_tr, seo_title_ar, seo_title_tr,
+         seo_description_ar, seo_description_tr, price_try, price_verified, stock, is_bestseller, created_at,
+         categories ( slug, name_ar, name_tr ),
+         product_images ( id, url, alt_ar, alt_tr, sort_order, is_cover )`
+      )
+      .eq("is_published", true)
+      .eq("is_archived", false);
+
+    if (error || !data) return [];
+    return data.map((row) => mapProductRow(row as Record<string, unknown>));
+  },
+  ["catalog-all-published-products"],
+  { revalidate: 60, tags: [CATALOG_CACHE_TAG] }
+);
+
+const fetchCategoriesCached = unstable_cache(
+  async (): Promise<CategoryRecord[]> => {
+    const supabase = createPublicClient();
+    const [{ data: categories, error }, { data: productCounts }] =
+      await Promise.all([
+        supabase
+          .from("categories")
+          .select(
+            "id, slug, name_ar, name_tr, description_ar, description_tr, icon_name, sort_order"
+          )
+          .eq("is_active", true)
+          .order("sort_order", { ascending: true }),
+        supabase
+          .from("products")
+          .select("category_id")
+          .eq("is_published", true)
+          .eq("is_archived", false),
+      ]);
+
+    if (error || !categories) return [];
+
+    const countMap = new Map<string, number>();
+    for (const row of productCounts ?? []) {
+      countMap.set(row.category_id, (countMap.get(row.category_id) ?? 0) + 1);
+    }
+
+    return categories.map((cat) => ({
+      ...cat,
+      product_count: countMap.get(cat.id) ?? 0,
+    }));
+  },
+  ["catalog-active-categories"],
+  { revalidate: 60, tags: [CATALOG_CACHE_TAG] }
+);
+
 export async function getCategories(): Promise<CategoryRecord[]> {
-  const supabase = await createClient();
-  const { data: categories, error } = await supabase
-    .from("categories")
-    .select("id, slug, name_ar, name_tr, description_ar, description_tr, icon_name, sort_order")
-    .eq("is_active", true)
-    .order("sort_order", { ascending: true });
-
-  if (error || !categories) return [];
-
-  const { data: productCounts } = await supabase
-    .from("products")
-    .select("category_id")
-    .eq("is_published", true)
-    .eq("is_archived", false);
-
-  const countMap = new Map<string, number>();
-  for (const row of productCounts ?? []) {
-    countMap.set(row.category_id, (countMap.get(row.category_id) ?? 0) + 1);
-  }
-
-  return categories.map((cat) => ({
-    ...cat,
-    product_count: countMap.get(cat.id) ?? 0,
-  }));
+  return fetchCategoriesCached();
 }
 
-export async function getCategoryBySlug(slug: string): Promise<CategoryRecord | null> {
-  const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("categories")
-    .select("id, slug, name_ar, name_tr, description_ar, description_tr, icon_name, sort_order")
-    .eq("slug", slug)
-    .eq("is_active", true)
-    .maybeSingle();
-
-  if (error || !data) return null;
-  return data;
+export async function getCategoryBySlug(
+  slug: string
+): Promise<CategoryRecord | null> {
+  const categories = await fetchCategoriesCached();
+  return categories.find((c) => c.slug === slug) ?? null;
 }
 
 export async function getProducts(options?: {
@@ -157,41 +188,17 @@ export async function getProducts(options?: {
   inStockOnly?: boolean;
   limit?: number;
 }): Promise<ProductRecord[]> {
-  const supabase = await createClient();
+  let items = [...(await fetchAllPublishedProductsCached())];
 
-  let categoryId: string | null = null;
   if (options?.categorySlug) {
-    const cat = await getCategoryBySlug(options.categorySlug);
-    if (!cat) return [];
-    categoryId = cat.id;
-  }
-
-  let query = supabase
-    .from("products")
-    .select(
-      `id, category_id, slug, name_ar, name_tr, short_description_ar, short_description_tr,
-       description_ar, description_tr, usage_ar, usage_tr, seo_title_ar, seo_title_tr,
-       seo_description_ar, seo_description_tr, price_try, price_verified, stock, is_bestseller, created_at,
-       categories ( slug, name_ar, name_tr ),
-       product_images ( id, url, alt_ar, alt_tr, sort_order, is_cover )`
-    )
-    .eq("is_published", true)
-    .eq("is_archived", false);
-
-  if (categoryId) {
-    query = query.eq("category_id", categoryId);
+    items = items.filter((p) => p.category?.slug === options.categorySlug);
   }
   if (options?.bestsellersOnly) {
-    query = query.eq("is_bestseller", true);
+    items = items.filter((p) => p.is_bestseller);
   }
   if (options?.inStockOnly) {
-    query = query.gt("stock", 0);
+    items = items.filter((p) => p.stock > 0);
   }
-
-  const { data, error } = await query;
-  if (error || !data) return [];
-
-  let items = data.map((row) => mapProductRow(row as Record<string, unknown>));
 
   // Bilingual normalized search (Arabic letter variants + Turkish characters)
   if (options?.search && options.search.trim().length > 0) {
@@ -237,42 +244,14 @@ export async function getProductBySlug(slug: string): Promise<{
   product: ProductRecord;
   related: ProductRecord[];
 } | null> {
-  const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("products")
-    .select(
-      `id, category_id, slug, name_ar, name_tr, short_description_ar, short_description_tr,
-       description_ar, description_tr, usage_ar, usage_tr, seo_title_ar, seo_title_tr,
-       seo_description_ar, seo_description_tr, price_try, price_verified, stock, is_bestseller,
-       categories ( slug, name_ar, name_tr ),
-       product_images ( id, url, alt_ar, alt_tr, sort_order, is_cover )`
-    )
-    .eq("slug", slug)
-    .eq("is_published", true)
-    .eq("is_archived", false)
-    .maybeSingle();
+  const allProducts = await fetchAllPublishedProductsCached();
+  const product = allProducts.find((p) => p.slug === slug);
+  if (!product) return null;
 
-  if (error || !data) return null;
-
-  const product = mapProductRow(data as Record<string, unknown>);
-
-  const { data: relatedRows } = await supabase
-    .from("products")
-    .select(
-      `id, category_id, slug, name_ar, name_tr, short_description_ar, short_description_tr,
-       price_try, price_verified, stock, is_bestseller,
-       categories ( slug, name_ar, name_tr ),
-       product_images ( id, url, alt_ar, alt_tr, sort_order, is_cover )`
-    )
-    .eq("category_id", product.category_id)
-    .neq("id", product.id)
-    .eq("is_published", true)
-    .eq("is_archived", false)
-    .limit(4);
-
-  const related = (relatedRows ?? [])
-    .map((r) => mapProductRow(r as Record<string, unknown>))
-    .sort((a, b) => (a.stock === 0 ? 1 : 0) - (b.stock === 0 ? 1 : 0));
+  const related = allProducts
+    .filter((p) => p.category_id === product.category_id && p.id !== product.id)
+    .sort((a, b) => (a.stock === 0 ? 1 : 0) - (b.stock === 0 ? 1 : 0))
+    .slice(0, 4);
 
   return { product, related };
 }

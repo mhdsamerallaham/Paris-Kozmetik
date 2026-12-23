@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Link } from "@/i18n/navigation";
-import { createClient } from "@/utils/supabase/server";
+import { createPublicClient } from "@/utils/supabase/public";
 import { StoreShell } from "@/components/layout/StoreShell";
 import { STORE_CONFIG } from "@/lib/store-config";
 import {
@@ -16,7 +16,7 @@ import type { AppLocale } from "@/i18n/routing";
 export const revalidate = 60;
 
 async function getPost(slug: string) {
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   const { data } = await supabase
     .from("blog_posts")
     .select("*")

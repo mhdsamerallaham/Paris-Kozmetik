@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
+import { CATALOG_CACHE_TAG } from "@/lib/catalog";
 import { z } from "zod";
 import { createClient } from "@/utils/supabase/server";
 import { buildWhatsAppUrl, STORE_CONFIG } from "@/lib/store-config";
@@ -270,6 +271,7 @@ export async function POST(request: Request) {
     const whatsappUrl = buildWhatsAppUrl(whatsappMessage);
 
     // Revalidate storefront & admin immediately since stock was deducted on order creation
+    revalidateTag(CATALOG_CACHE_TAG, "max");
     revalidatePath("/", "layout");
     revalidatePath("/ar", "layout");
     revalidatePath("/admin", "layout");

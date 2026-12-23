@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { createClient } from "@/utils/supabase/server";
+import { createPublicClient } from "@/utils/supabase/public";
 import { localizedUrl } from "@/lib/seo";
 import type { AppLocale } from "@/i18n/routing";
 
@@ -52,7 +52,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     );
   }
 
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   const [catsRes, prodsRes, postsRes] = await Promise.all([
     supabase
       .from("categories")

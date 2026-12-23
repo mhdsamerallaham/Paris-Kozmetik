@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
-import { createClient } from "@/utils/supabase/server";
+import { createPublicClient } from "@/utils/supabase/public";
 import { StoreShell } from "@/components/layout/StoreShell";
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import type { AppLocale } from "@/i18n/routing";
@@ -37,7 +37,7 @@ export default async function BlogIndexPage({
   const { locale } = await params;
   const safeLocale: AppLocale = locale === "ar" ? "ar" : "tr";
   const isAr = safeLocale === "ar";
-  const supabase = await createClient();
+  const supabase = createPublicClient();
 
   const breadcrumbJsonLd = buildBreadcrumbJsonLd(safeLocale, [
     { name: isAr ? "الرئيسية" : "Ana Sayfa", path: "" },

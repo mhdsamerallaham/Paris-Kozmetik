@@ -14,15 +14,10 @@ function applyPreviewRobotsHeader(response: NextResponse) {
 
 export async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
-  const host = request.headers.get("host")?.toLowerCase() ?? "";
 
-  // 1. Canonical non-www redirect (www.pariskozmetik.com -> pariskozmetik.com)
-  if (host === "www.pariskozmetik.com") {
-    const target = new URL(`https://pariskozmetik.com${pathname}${search}`);
-    return NextResponse.redirect(target, 308);
-  }
-
-  // 2. Permanent redirect /tr and /tr/* -> / and /* (Turkish lives at root)
+  // 1. Permanent redirect /tr and /tr/* -> / and /* (Turkish lives at root)
+  // Note: www <-> non-www canonical redirect is handled at Vercel Domains edge level
+  // to avoid redirect loops if Vercel is configured to redirect the opposite direction.
   if (pathname === "/tr" || pathname.startsWith("/tr/")) {
     const stripped = pathname === "/tr" ? "/" : pathname.slice(3) || "/";
     const target = new URL(`${stripped}${search}`, request.url);

@@ -56,7 +56,9 @@ export async function generateMetadata({
   const allowIndex = isIndexingAllowed();
   const siteUrl = getSiteUrl();
   const isAr = safeLocale === "ar";
-  const defaultOgImage = absoluteAssetUrl("/images/brand/logo.webp");
+  const defaultOgImage = absoluteAssetUrl(
+    isAr ? "/images/brand/og-ar.jpg" : "/images/brand/og-tr.jpg"
+  );
 
   return {
     metadataBase: new URL(siteUrl),

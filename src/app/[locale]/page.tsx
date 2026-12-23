@@ -36,7 +36,10 @@ export async function generateMetadata({
     path: "",
     title: t("title"),
     description: t("description"),
-    image: "/images/hero/hero-banner.webp",
+    image:
+      safeLocale === "ar"
+        ? "/images/brand/og-ar.jpg"
+        : "/images/brand/og-tr.jpg",
   });
 }
 

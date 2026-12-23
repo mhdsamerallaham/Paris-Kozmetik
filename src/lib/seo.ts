@@ -92,7 +92,11 @@ export function buildPageMetadata(options: {
   const trUrl = localizedUrl("tr", path);
   const arUrl = localizedUrl("ar", path);
   const canonicalUrl = isAr ? arUrl : trUrl;
-  const ogImage = absoluteAssetUrl(image || "/images/brand/logo.webp");
+  const defaultOgPath = isAr
+    ? "/images/brand/og-ar.jpg"
+    : "/images/brand/og-tr.jpg";
+  const ogImage = absoluteAssetUrl(image || defaultOgPath);
+  const isDefaultOg = !image || image.endsWith("og-ar.jpg") || image.endsWith("og-tr.jpg");
   const allowIndex = !noindex && isIndexingAllowed();
 
   return {
@@ -130,10 +134,18 @@ export function buildPageMetadata(options: {
       title,
       description,
       images: [
-        {
-          url: ogImage,
-          alt: title,
-        },
+        isDefaultOg
+          ? {
+              url: ogImage,
+              width: 1200,
+              height: 630,
+              type: "image/jpeg",
+              alt: title,
+            }
+          : {
+              url: ogImage,
+              alt: title,
+            },
       ],
     },
     twitter: {

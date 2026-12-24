@@ -5,7 +5,7 @@
   },
   "announcement": {
     "freeShipping": "3.500 TL ve üzeri normal kargo ücretsiz",
-    "delivery": "Aynı gün teslimat (konuma göre) • Normal kargo 3 iş günü (175 TL'den başlar)",
+    "delivery": "Aynı gün teslimat (İstanbul Avrupa Yakası) • Normal kargo 3 iş günü (175 TL'den başlar)",
     "switchLang": "العربية"
   },
   "nav": {
@@ -71,7 +71,7 @@
     "promiseTitle": "Şeffaf Koşullar, Hızlı İletişim",
     "promises": {
       "shippingTitle": "Esnek Kargo Seçenekleri",
-      "shippingDesc": "Normal kargo 3 iş gününde 175 TL'den başlar (3.500 TL üzeri ücretsiz). Aynı gün teslimat ücreti konuma göre belirlenir.",
+      "shippingDesc": "Normal kargo 3 iş gününde 175 TL'den başlar (3.500 TL üzeri ücretsiz). Aynı gün teslimat İstanbul Avrupa Yakası içindir; kargo bedeli kapıda ödenir.",
       "deliveryTitle": "Aynı Gün & Standart Teslimat",
       "deliveryDesc": "Siparişinizi özenle hazırlıyor, WhatsApp üzerinden adım adım bilgilendiriyoruz.",
       "boutiqueTitle": "Fatih, İstanbul Mağazamız",

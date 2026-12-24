@@ -496,16 +496,18 @@ export function CartPageClient() {
                     <div className="flex items-center justify-between gap-2">
                       <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ink-primary)]">
                         <Zap className="h-3.5 w-3.5 shrink-0 text-[#4D0A23]" />
-                        {isAr ? "توصيل في نفس اليوم" : "Aynı Gün Teslimat"}
+                        {isAr
+                          ? "توصيل في نفس اليوم (إسطنبول الأوروبية)"
+                          : "Aynı Gün Teslimat (İstanbul Avrupa Yakası)"}
                       </span>
                       <span className="shrink-0 rounded-full bg-[#FBEAF1] px-2 py-0.5 text-[10.5px] font-semibold text-[#4D0A23]">
-                        {isAr ? "حسب الموقع" : "Konuma göre"}
+                        {isAr ? "إسطنبول الأوروبية" : "Avrupa Yakası"}
                       </span>
                     </div>
                     <p className="mt-1 text-[11px] leading-relaxed text-[var(--ink-secondary)]">
                       {isAr
-                        ? "توصيل سريع في نفس اليوم، وتتغير الأجرة حسب موقعك (تُؤكّد عبر واتساب)."
-                        : "Aynı gün hızlı teslimat; ücret konumunuza göre değişiklik gösterir (WhatsApp'ta teyit edilir)."}
+                        ? "خاص بإسطنبول الأوروبية فقط • تتغير الأجرة حسب الموقع وتُؤكّد عبر واتساب (تُدفع عند الباب)."
+                        : "Yalnızca İstanbul Avrupa Yakası içindir • Ücret konuma göre değişir, WhatsApp'ta teyit edilir (kapıda ödenir)."}
                     </p>
                   </div>
                 </label>
@@ -518,48 +520,54 @@ export function CartPageClient() {
             {!hasUnverifiedPrices ? (
               <div className="space-y-1.5">
                 <div className="flex justify-between text-[var(--ink-secondary)]">
-                  <span>{isAr ? "المجموع الفرعي" : "Ara Toplam"}</span>
+                  <span>{isAr ? "مجموع المنتجات" : "Ürünler Toplamı"}</span>
                   <span dir="ltr">{subtotalTry.toLocaleString("tr-TR")} TL</span>
                 </div>
-                <div className="flex justify-between text-[var(--ink-secondary)]">
+                <div className="flex justify-between gap-2 text-[var(--ink-secondary)]">
                   <span>
                     {shippingMethod === "same_day"
                       ? isAr
-                        ? "توصيل في نفس اليوم"
-                        : "Aynı Gün Teslimat"
+                        ? "توصيل نفس اليوم (إسطنبول الأوروبية)"
+                        : "Aynı Gün (İstanbul Avrupa)"
                       : isAr
                         ? "الشحن العادي (3 أيام عمل)"
                         : "Normal Kargo (3 iş günü)"}
                   </span>
-                  <span dir="ltr">
+                  <span className="text-end">
                     {shippingMethod === "same_day"
                       ? isAr
-                        ? "يتحدد حسب الموقع"
-                        : "Konuma göre değişir"
+                        ? "حسب الموقع (يُدفع عند الباب)"
+                        : "Konuma göre (Kapıda ödenir)"
                       : shippingFeeTry === 0
                         ? isAr
                           ? "مجاني"
                           : "Ücretsiz"
-                        : `${shippingFeeTry.toLocaleString("tr-TR")} TL+`}
+                        : isAr
+                          ? `يبدأ من ${shippingFeeTry.toLocaleString("tr-TR")} TL (عند الباب)`
+                          : `${shippingFeeTry.toLocaleString("tr-TR")} TL'den (Kapıda ödenir)`}
                   </span>
                 </div>
                 <div className="flex justify-between border-t border-[var(--border-hairline)] pt-2 text-sm font-semibold">
-                  <span>{isAr ? "الإجمالي" : "Genel Toplam"}</span>
-                  <span dir="ltr">
-                    {totalTry.toLocaleString("tr-TR")} TL
-                    {shippingMethod === "same_day"
-                      ? isAr
-                        ? " + توصيل"
-                        : " + kurye"
-                      : ""}
+                  <span>
+                    {isAr
+                      ? "المبلغ المطلوب تحويله (حوالة)"
+                      : "Havale Edilecek Tutar"}
                   </span>
+                  <span dir="ltr">{totalTry.toLocaleString("tr-TR")} TL</span>
                 </div>
+                {shippingFeeTry > 0 || shippingMethod === "same_day" ? (
+                  <p className="text-[11px] text-[var(--ink-muted)]">
+                    {isAr
+                      ? "لا تُضاف أجرة الشحن إلى مبلغ الحوالة، وتُدفع منفصلة عند الباب."
+                      : "Kargo bedeli havale tutarına eklenmez; teslimatta kapıda ödenir."}
+                  </p>
+                ) : null}
               </div>
             ) : (
               <p className="rounded-lg bg-[var(--bg-sand)] p-3 text-[11px] leading-relaxed text-[var(--ink-secondary)]">
                 {isAr
-                  ? "الشحن العادي يبدأ من 175 TL ومجاني من 3,500 TL فأكثر، والتوصيل في نفس اليوم يتحدد حسب الموقع. سيتم تأكيد الأسعار النهائية عبر واتساب."
-                  : "Normal kargo 175 TL'den başlar (3.500 TL ve üzeri ücretsiz); aynı gün teslimat ücreti konuma göre belirlenir. Kesin tutar WhatsApp'tan teyit edilir."}
+                  ? "الشحن العادي يبدأ من 175 TL ومجاني من 3,500 TL فأكثر، والتوصيل في نفس اليوم خاص بإسطنبول الأوروبية حسب الموقع (تُدفع أجرة الشحن عند الباب)."
+                  : "Normal kargo 175 TL'den başlar (3.500 TL ve üzeri ücretsiz); aynı gün teslimat yalnızca İstanbul Avrupa Yakası içindir (kargo bedeli kapıda ödenir)."}
               </p>
             )}
           </div>

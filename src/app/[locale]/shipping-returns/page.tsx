@@ -57,12 +57,13 @@ export default async function ShippingReturnsPage({
             <>
               <section>
                 <h2 className="text-base font-semibold text-[var(--ink-primary)]">
-                  1. التوصيل في نفس اليوم
+                  1. التوصيل في نفس اليوم (خاص بإسطنبول الأوروبية فقط)
                 </h2>
                 <p className="mt-2">
-                  نوفر خدمة <strong>التوصيل في نفس اليوم</strong>، وتختلف تكلفة
-                  التوصيل <strong>حسب موقعك وعنوان التسليم</strong>، ويتم
-                  تأكيد الأجرة معك مباشرة عبر واتساب قبل إرسال الطلب.
+                  نوفر خدمة <strong>التوصيل في نفس اليوم</strong> حصراً داخل{" "}
+                  <strong>إسطنبول الأوروبية</strong>، وتختلف تكلفة التوصيل{" "}
+                  <strong>حسب موقعك وعنوان التسليم</strong>، ويتم تأكيدها عبر
+                  واتساب وتُدفع عند الباب.
                 </p>
               </section>
               <section>
@@ -104,12 +105,13 @@ export default async function ShippingReturnsPage({
             <>
               <section>
                 <h2 className="text-base font-semibold text-[var(--ink-primary)]">
-                  1. Aynı Gün Teslimat
+                  1. Aynı Gün Teslimat (Yalnızca İstanbul Avrupa Yakası)
                 </h2>
                 <p className="mt-2">
-                  <strong>Aynı gün teslimat</strong> seçeneğimizde teslimat
-                  ücreti <strong>konumunuza göre değişiklik gösterir</strong> ve
-                  siparişiniz onaylanmadan önce WhatsApp üzerinden netleştirilir.
+                  <strong>Aynı gün teslimat</strong> seçeneğimiz yalnızca{" "}
+                  <strong>İstanbul Avrupa Yakası</strong> için geçerlidir.
+                  Teslimat ücreti <strong>konumunuza göre değişiklik gösterir</strong>,
+                  WhatsApp üzerinden netleştirilir ve kapıda ödenir.
                 </p>
               </section>
               <section>

@@ -356,8 +356,8 @@ export function ProductDetailClient({ product }: { product: ProductRecord }) {
             <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#4D0A23] stroke-[1.5]" />
             <span>
               {isAr
-                ? "توصيل في نفس اليوم: يتغير السعر حسب الموقع (يُؤكّد عبر واتساب)"
-                : "Aynı gün teslimat: Fiyat konuma göre değişiklik gösterir"}
+                ? "توصيل في نفس اليوم (خاص بإسطنبول الأوروبية فقط): يتغير السعر حسب الموقع ويُدفع عند الباب"
+                : "Aynı gün teslimat (Yalnızca İstanbul Avrupa Yakası): Fiyat konuma göre değişir, kapıda ödenir"}
             </span>
           </div>
           <div className="flex items-start gap-2.5">

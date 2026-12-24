@@ -208,26 +208,30 @@ export function CartDrawer() {
                   <span>
                     {shippingMethod === "same_day"
                       ? isAr
-                        ? "توصيل في نفس اليوم"
-                        : "Aynı Gün Teslimat"
+                        ? "توصيل نفس اليوم (إسطنبول الأوروبية)"
+                        : "Aynı Gün (İstanbul Avrupa)"
                       : isAr
                         ? "شحن عادي (3 أيام عمل)"
                         : "Normal Kargo (3 iş günü)"}
                   </span>
-                  <span dir="ltr">
+                  <span>
                     {shippingMethod === "same_day"
                       ? isAr
-                        ? "حسب الموقع"
-                        : "Konuma göre"
+                        ? "حسب الموقع (عند الباب)"
+                        : "Konuma göre (Kapıda)"
                       : shippingFeeTry === 0
                         ? isAr
                           ? "مجاني"
                           : "Ücretsiz"
-                        : `${shippingFeeTry.toLocaleString("tr-TR")} TL+`}
+                        : isAr
+                          ? `من ${shippingFeeTry.toLocaleString("tr-TR")} TL (عند الباب)`
+                          : `${shippingFeeTry.toLocaleString("tr-TR")} TL+ (Kapıda)`}
                   </span>
                 </div>
                 <div className="flex justify-between border-t border-[var(--border-hairline)] pt-2 text-sm font-semibold">
-                  <span>{isAr ? "الإجمالي" : "Toplam"}</span>
+                  <span>
+                    {isAr ? "المبلغ المطلوب (حوالة)" : "Ödenecek Tutar (Havale)"}
+                  </span>
                   <span dir="ltr">{totalTry.toLocaleString("tr-TR")} TL</span>
                 </div>
               </div>

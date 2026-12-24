@@ -180,7 +180,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         : subtotalTry >= STORE_CONFIG.shipping.freeThresholdTry
           ? 0
           : STORE_CONFIG.shipping.flatFeeTry;
-    const totalTry = subtotalTry + shippingFeeTry;
+    // Shipping fee (if any) is paid at the door upon delivery, NOT added to the bank transfer total.
+    const totalTry = subtotalTry;
 
     return {
       items,

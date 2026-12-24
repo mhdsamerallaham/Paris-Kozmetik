@@ -132,8 +132,8 @@ export async function POST(request: Request) {
     const shippingTag =
       shippingMethod === "same_day"
         ? locale === "ar"
-          ? "[توصيل في نفس اليوم - حسب الموقع]"
-          : "[Aynı Gün Teslimat - Konuma göre]"
+          ? "[توصيل في نفس اليوم - إسطنبول الأوروبية فقط]"
+          : "[Aynı Gün Teslimat - İstanbul Avrupa Yakası]"
         : locale === "ar"
           ? "[شحن عادي - 3 أيام عمل]"
           : "[Normal Kargo - 3 iş günü]";
@@ -169,10 +169,6 @@ export async function POST(request: Request) {
       subtotalNum >= STORE_CONFIG.shipping.freeThresholdTry
         ? 0
         : STORE_CONFIG.shipping.flatFeeTry;
-    const displayTotal =
-      shippingMethod === "same_day"
-        ? subtotalNum
-        : subtotalNum + standardShippingFee;
 
     const lines: string[] = [];
     if (isAr) {
@@ -181,7 +177,7 @@ export async function POST(request: Request) {
       lines.push(
         `طريقة التوصيل: ${
           shippingMethod === "same_day"
-            ? "توصيل في نفس اليوم (السعر حسب الموقع)"
+            ? "توصيل في نفس اليوم (خاص بإسطنبول الأوروبية - حسب الموقع)"
             : "شحن عادي (خلال 3 أيام عمل)"
         }`
       );
@@ -196,20 +192,15 @@ export async function POST(request: Request) {
       lines.push(``);
       if (!order.has_unverified_prices) {
         lines.push(
-          `المجموع الفرعي: ${subtotalNum.toLocaleString("tr-TR")} TL`
+          `المبلغ المطلوب تحويله (حوالة): ${subtotalNum.toLocaleString("tr-TR")} TL`
         );
         lines.push(
           `الشحن: ${
             shippingMethod === "same_day"
-              ? "يُحدد حسب الموقع (نفس اليوم)"
+              ? "يُحدد حسب الموقع (إسطنبول الأوروبية - يُدفع عند الباب)"
               : standardShippingFee === 0
                 ? "مجاني (طلب من 3,500 TL فأكثر)"
-                : `يبدأ من ${standardShippingFee.toLocaleString("tr-TR")} TL`
-          }`
-        );
-        lines.push(
-          `الإجمالي: ${displayTotal.toLocaleString("tr-TR")} TL${
-            shippingMethod === "same_day" ? " + أجرة التوصيل حسب الموقع" : ""
+                : `يبدأ من ${standardShippingFee.toLocaleString("tr-TR")} TL (يُدفع عند الباب)`
           }`
         );
         lines.push(``);
@@ -227,7 +218,7 @@ export async function POST(request: Request) {
       lines.push(
         `Teslimat Seçeneği: ${
           shippingMethod === "same_day"
-            ? "Aynı Gün Teslimat (Fiyat konuma göre)"
+            ? "Aynı Gün Teslimat (Yalnızca İstanbul Avrupa Yakası - Konuma göre)"
             : "Normal Kargo (3 iş günü içinde)"
         }`
       );
@@ -241,19 +232,16 @@ export async function POST(request: Request) {
       }
       lines.push(``);
       if (!order.has_unverified_prices) {
-        lines.push(`Ara Toplam: ${subtotalNum.toLocaleString("tr-TR")} TL`);
+        lines.push(
+          `Havale Edilecek Ürün Toplamı: ${subtotalNum.toLocaleString("tr-TR")} TL`
+        );
         lines.push(
           `Kargo: ${
             shippingMethod === "same_day"
-              ? "Konuma göre belirlenir (Aynı gün)"
+              ? "Konuma göre belirlenir (İstanbul Avrupa Yakası - Kapıda ödenir)"
               : standardShippingFee === 0
                 ? "Ücretsiz (3.500 TL ve üzeri)"
-                : `${standardShippingFee.toLocaleString("tr-TR")} TL'den başlar`
-          }`
-        );
-        lines.push(
-          `Genel Toplam: ${displayTotal.toLocaleString("tr-TR")} TL${
-            shippingMethod === "same_day" ? " + konuma göre kurye" : ""
+                : `${standardShippingFee.toLocaleString("tr-TR")} TL'den başlar (Kapıda ödenir)`
           }`
         );
         lines.push(``);

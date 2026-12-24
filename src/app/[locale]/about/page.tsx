@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { Store, MessageCircle } from "lucide-react";
 import { StoreShell } from "@/components/layout/StoreShell";
-import { STORE_CONFIG } from "@/lib/store-config";
+import { buildWhatsAppUrl, STORE_CONFIG } from "@/lib/store-config";
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import type { AppLocale } from "@/i18n/routing";
 
@@ -70,10 +71,38 @@ export default async function AboutPage({
               <p>
                 <strong>لمن نقدم خدماتنا؟</strong> نخدم الأفراد الباحثين عن عناية
                 يومية وعطور وهدايا جاهزة، كما نخدم أصحاب الصالونات ومتدربي التجميل
-                بمستلزمات العمل والتدريب، مع خياري التوصيل في نفس اليوم (حسب الموقع)
-                والشحن العادي خلال 3 أيام عمل (يبدأ من 175 ليرة ومجاني للطلبات من
-                3,500 ليرة فأكثر).
+                بمستلزمات العمل والتدريب، مع خياري التوصيل في نفس اليوم (خاص بإسطنبول
+                الأوروبية حسب الموقع) والشحن العادي خلال 3 أيام عمل (يبدأ من 175 ليرة
+                ومجاني للطلبات من 3,500 ليرة فأكثر).
               </p>
+
+              {/* Dedicated Wholesale & Shop Owners Section */}
+              <div className="my-6 rounded-2xl border border-[#C9A66B]/60 bg-gradient-to-br from-white via-[#FAF6F0] to-[#F3ECE2] p-6 shadow-xs">
+                <div className="flex items-start gap-3">
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#4D0A23] text-white">
+                    <Store className="h-5 w-5" />
+                  </span>
+                  <div className="flex-1">
+                    <h2 className="font-display text-xl font-semibold text-[var(--ink-primary)]">
+                      قسم خاص للجملة وأصحاب المحلات
+                    </h2>
+                    <p className="mt-2 text-xs leading-relaxed text-[var(--ink-secondary)] sm:text-sm">
+                      نوفر في باريس كوزمتيك <strong>قسماً خاصاً لطلبات الجملة وأصحاب المحلات والصالونات</strong> بأسعار جملة مميزة وتشكيلة واسعة من العطور، المسك، العناية بالبشرة، المكياج، مستلزمات الصالونات والهدايا. للتواصل والاستفسار عن قوائم وأسعار الجملة، راسلنا مباشرة عبر واتساب.
+                    </p>
+                    <a
+                      href={buildWhatsAppUrl(
+                        "مرحباً باريس كوزمتيك، أود الاستفسار عن قسم الجملة وأسعار أصحاب المحلات."
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-4 inline-flex items-center gap-2 rounded-lg bg-[#1A1A1A] px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#332E2A]"
+                    >
+                      <MessageCircle className="h-4 w-4" />
+                      <span>التواصل لقسم الجملة عبر واتساب</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
               <p>
                 <strong>موقعنا والتواصل:</strong> {STORE_CONFIG.address.ar}. للتواصل
                 والطلب عبر واتساب:{" "}
@@ -102,10 +131,39 @@ export default async function AboutPage({
                 hediye arayan bireysel müşterilerimize ek olarak, profesyonel
                 kuaförlere ve güzellik eğitimcilerine/öğrencilerine özel salon ve
                 eğitim ekipmanları sağlıyoruz. Siparişler WhatsApp üzerinden
-                havale/EFT ile kesinleştirilir; aynı gün teslimat (konuma göre) ve
-                3 iş gününde normal kargo (175 TL&apos;den başlar, 3.500 TL üzeri
-                ücretsiz) seçenekleri sunulur.
+                havale/EFT ile kesinleştirilir; aynı gün teslimat (yalnızca
+                İstanbul Avrupa Yakası, konuma göre) ve 3 iş gününde normal kargo
+                (175 TL&apos;den başlar, 3.500 TL üzeri ücretsiz; kargo bedeli
+                kapıda ödenir) seçenekleri sunulur.
               </p>
+
+              {/* Dedicated Wholesale & Shop Owners Section */}
+              <div className="my-6 rounded-2xl border border-[#C9A66B]/60 bg-gradient-to-br from-white via-[#FAF6F0] to-[#F3ECE2] p-6 shadow-xs">
+                <div className="flex items-start gap-3">
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#4D0A23] text-white">
+                    <Store className="h-5 w-5" />
+                  </span>
+                  <div className="flex-1">
+                    <h2 className="font-display text-xl font-semibold text-[var(--ink-primary)]">
+                      Toptan Satış ve Mağaza Sahipleri Bölümü
+                    </h2>
+                    <p className="mt-2 text-xs leading-relaxed text-[var(--ink-secondary)] sm:text-sm">
+                      Paris Kozmetik bünyesinde <strong>toptan alımlar, mağaza sahipleri ve kuaför salonları için özel bölümümüz</strong> bulunmaktadır. Parfüm, misk, cilt bakımı, makyaj, kuaför malzemeleri ve hediyeliklerde toptan fiyat listesi ve özel destek için WhatsApp üzerinden bizimle doğrudan iletişime geçebilirsiniz.
+                    </p>
+                    <a
+                      href={buildWhatsAppUrl(
+                        "Merhaba Paris Kozmetik, toptan satış ve mağaza sahipleri bölümü hakkında bilgi almak istiyorum."
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-4 inline-flex items-center gap-2 rounded-lg bg-[#1A1A1A] px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#332E2A]"
+                    >
+                      <MessageCircle className="h-4 w-4" />
+                      <span>Toptan Satış İçin WhatsApp&apos;tan Yazın</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
               <p>
                 <strong>Mağaza adresimiz ve iletişim:</strong>{" "}
                 {STORE_CONFIG.address.tr}. WhatsApp:{" "}

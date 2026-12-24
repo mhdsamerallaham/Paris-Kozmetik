@@ -36,7 +36,11 @@ const FAQS = {
     },
     {
       q: "ما هي خيارات الشحن ومدة التوصيل؟",
-      a: "يتوفر خياران: التوصيل في نفس اليوم (يتغير السعر حسب الموقع ويُؤكّد عبر واتساب)، والشحن العادي خلال 3 أيام عمل بسعر يبدأ من 175 ليرة ومجاني للطلبات من 3,500 ليرة فأكثر. وتُدفع رسوم الشحن (إن وُجدت) عند الباب.",
+      a: "يتوفر خياران: التوصيل في نفس اليوم (خاص بإسطنبول الأوروبية فقط ويتغير السعر حسب الموقع ويُؤكّد عبر واتساب)، والشحن العادي خلال 3 أيام عمل بسعر يبدأ من 175 ليرة ومجاني للطلبات من 3,500 ليرة فأكثر. لا تُضاف رسوم الشحن إلى مبلغ الحوالة وتُدفع عند الباب.",
+    },
+    {
+      q: "هل يتوفر قسم خاص للجملة وأصحاب المحلات؟",
+      a: "نعم، لدينا قسم خاص لطلبات الجملة وأصحاب المحلات والصالونات بأسعار جملة مميزة. يمكنك التواصل معنا مباشرة عبر واتساب للحصول على تفاصيل وأسعار الجملة.",
     },
     {
       q: "هل يوجد استرجاع أو استبدال للمنتجات؟",
@@ -58,7 +62,11 @@ const FAQS = {
     },
     {
       q: "Kargo seçenekleri, ücreti ve teslimat süresi nedir?",
-      a: "İki seçeneğimiz vardır: Aynı gün teslimat (ücreti konuma göre değişiklik gösterir) ve normal kargo (3 iş günü içinde teslim, 175 TL'den başlar ve 3.500 TL ve üzeri siparişlerde ücretsizdir). Kargo bedeli varsa kapıda ödenir.",
+      a: "İki seçeneğimiz vardır: Aynı gün teslimat (yalnızca İstanbul Avrupa Yakası içindir, ücreti konuma göre değişir) ve normal kargo (3 iş günü içinde teslim, 175 TL'den başlar ve 3.500 TL ve üzeri siparişlerde ücretsizdir). Kargo bedeli havale tutarına eklenmez; teslimatta kapıda ödenir.",
+    },
+    {
+      q: "Toptan satış ve mağaza sahipleri için özel bölümünüz var mı?",
+      a: "Evet, toptan alımlar, mağaza sahipleri ve kuaför salonları için özel toptan satış bölümümüz bulunmaktadır. Toptan fiyatlar ve detaylı bilgi için WhatsApp üzerinden bize ulaşabilirsiniz.",
     },
     {
       q: "Ürünlerde iade var mı?",
